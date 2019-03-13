@@ -164,6 +164,7 @@ species files are then generated using the master file.
 
 For using the `refineVisualization.sh` file, use the following commands:
 > chmod +x refineVisualization.sh # convert the file into an executable
+
 > ./refineVisualization.sh # to execute the file
 
 ![refineVisualization](https://user-images.githubusercontent.com/16866381/54295222-fe8c7f00-4588-11e9-9772-ec40b90bfd21.png)
