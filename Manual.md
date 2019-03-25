@@ -12,8 +12,9 @@ ___
 
 ## 1. Accessing the files
 The necessary files have been uploaded to the 
-[GitHub page](https://github.com/VlachosGroup/VisualizationTool-Chemkin). The
-files include two shell scripts (`chemkin.sh` and `refineVisualization.sh`) and one
+[GitHub page](https://github.com/VlachosGroup/VisualizationTool-Chemkin). The files differ based on the server you are running your chemkin simulation. 
+For Backup server (this will soon be decommissioned):
+The files include two shell scripts (`chemkin.sh` and `refineVisualization.sh`) and one
 folder (`graphviz`).
 1. `chemkin.sh` – shell script for running the chemkin code and generate
    visualization files
