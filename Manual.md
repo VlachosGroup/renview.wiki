@@ -31,6 +31,10 @@ folder (`graphviz`).
    involving nodes and edges. Graphviz manipulates and renders the graph. The
    folder contains executables necessary to generate the visualization files.
 
+*For Squidward/Farber/Caviness server:*
+You only need the refineVisualization.sh file, path to already compiled chemkin code, and 
+graphviz package information on the particular server.
+
 **All the above files/folders need to be copied into your working directory.**
 
 Other compiled files required for the visualization are stored in the following
