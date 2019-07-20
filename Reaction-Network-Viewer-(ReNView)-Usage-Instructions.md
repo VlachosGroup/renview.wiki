@@ -1,4 +1,5 @@
-# Visualization Tool - CHEMKIN
+Visualization Tool - CHEMKIN
+=============================
 
 The following is the outline for the documentation:
 1. [Accessing the files](#1-accessing-the-files)
