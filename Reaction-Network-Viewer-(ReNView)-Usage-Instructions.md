@@ -1,5 +1,15 @@
-Visualization Tool - CHEMKIN
-=============================
+Visualization Tool
+==================
+
+The visualizer can be run using the following functions in the run.py file. The ammonia consumption is used as a sample case to demonstrate the execution steps.
+
+1. *input_species_file*('example_ammonia/species_comp.out') - This contains the information regarding the species in the reaction network. The file should contain the following headers - Species_name, Phase, Surf_cov, Element symbols.
+
+2. *input_reactions_file*('example_ammonia/reaction_rates.out')
+3. *input_initial_reactant*('NH3')
+4. *input_reaction_cutoffrate*(1.0E-09)
+5. *input_elements_desired*(['N', 'H'])
+6. *input_normalization*(2)
 
 The following is the outline for the documentation:
 1. [Accessing the files](#1-accessing-the-files)
