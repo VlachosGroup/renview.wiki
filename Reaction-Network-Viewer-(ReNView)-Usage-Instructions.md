@@ -1,83 +1,125 @@
-Visualization Tool
-==================
+Reaction Network Viewer (ReNView)
+=================================
+
+The **Re**action **N**etwork **View**er (ReNView) generates a graphic representation of the reaction fluxes within the system essential for identifying dominant reaction pathways and mechanism reduction.
+
+Files required for generating visualizations
+--------------------------------------------
+The visualizer requires the following two files from the user.
+
+1) **species_comp.out** - A species composition file specifying species name, phase, and the elemental composition of the molecule. In case of heterogeneous systems, surface coverages can also be provided for node coloring. 
+
+| Species_name |  Phase  |   Surf_cov  | N | H | RU |
+|:--------------|:-------:|:-----------:|:-:|:-:|:--:|
+| H2           |   Gas   |      0      | 0 | 2 |  0 |
+| N2           |   Gas   |      0      | 2 | 0 |  0 |
+| NH3          |   Gas   |      0      | 1 | 3 |  0 |
+| RU(B)        | Surface |      0      | 0 | 0 |  1 |
+| RU(S1)       | Surface |   0.666031  | 0 | 0 |  1 |
+| N2(S1)       | Surface | 7.48304e-05 | 2 | 0 |  0 |
+| N(S1)        | Surface |   0.308883  | 1 | 0 |  0 |
+| H(S1)        | Surface |  0.0246488  | 0 | 1 |  0 |
+| NH3(S1)      | Surface | 6.35412e-07 | 1 | 3 |  0 |
+| NH2(S1)      | Surface | 1.23301e-06 | 1 | 2 |  0 |
+| NH(S1)       | Surface | 0.000360718 | 1 | 1 |  0 |
+
+2) **reaction_rates.out** - A reactions file specifying the forward, reverse, net rate, partial equilibrium index, and reaction string. The reaction string should contain species names as mentioned in the species_comp.out file. To keep reaction strings consistent, add space between stoichiometric coefficient, species formula, reaction arrow. 
+
+|                     Fwd_Rate                    | Rev_Rate |  Net_Rate |    PEI   |                Reaction_String               |
+|:-----------------------------------------------:|:--------:|:---------:|:--------:|:--------------------------------------------:|
+|                     4.99E-01                    | 4.99E-01 | -3.51E-08 | 5.00E-01 |      H2 + 2 RU(S1) <=> 2 H(S1) + 2 RU(B)     |
+|                     8.07E-02                    | 8.07E-02 | -1.17E-08 | 5.00E-01 |        N2 + RU(S1) <=> N2(S1) + RU(B)        |
+|                     5.49E-01                    | 5.49E-01 |  2.34E-08 | 5.00E-01 |       NH3 + RU(S1) <=> NH3(S1) + RU(B)       |
+|                     2.50E-08                    | 1.57E-09 |  2.34E-08 | 9.41E-01 | NH3(S1) + RU(S1) <=> H(S1) + NH2(S1) + RU(B) |
+|                     6.11E-06                    | 6.09E-06 |  2.34E-08 | 5.01E-01 |  NH2(S1) + RU(S1) <=> H(S1) + NH(S1) + RU(B) |
+|                     3.15E-04                    | 3.15E-04 |  2.34E-08 | 5.00E-01 |   NH(S1) + RU(S1) <=> H(S1) + N(S1) + RU(B)  |
+|                     6.93E-14                    | 1.17E-08 | -1.17E-08 | 5.92E-06 |      N2(S1) + RU(S1) <=> 2 N(S1) + RU(B)     |
+
+Additional inputs required
+--------------------------
 
 The visualizer can be run using the following functions in the run.py file. The ammonia consumption is used as a sample case to demonstrate the execution steps.
 
-1. *input_species_file*('example_ammonia/species_comp.out') - This contains the information regarding the species in the reaction network. The file should contain the following headers - Species_name, Phase, Surf_cov, Element symbols.
+1. **input_species_file**('/data/example_ammonia/species_comp.out') - This contains the information regarding the species in the reaction network. The file should contain the following headers - Species_name, Phase, Surf_cov, Element symbols. An example has been listed in the previous section.
 
-2. *input_reactions_file*('example_ammonia/reaction_rates.out')
-3. *input_initial_reactant*('NH3')
-4. *input_reaction_cutoffrate*(1.0E-09)
-5. *input_elements_desired*(['N', 'H'])
-6. *input_normalization*(2)
+2. **input_reactions_file**('/data/example_ammonia/reaction_rates.out') - This contains the information regarding the reactions in the reaction network. The file should contain the following headers - forward rate (Fwd_Rate), reverse rate (Rev_Rate), net rate (Net_Rate), partial equilibrium index (PEI), and reaction string (Reaction_string). An example has been listed in the previous section.
 
-The following is the outline for the documentation:
-1. [Accessing the files](#1-accessing-the-files)
-2. [Modification to input files](#2-modification-to-input-files)
-3. [Output files](#3-output-files)
-4. [Bugs](#4-bugs)
-5. [Post-processing files](#5-post-processing-files)
-6. [Verbose mode](#6-verbose-mode)
+3. **input_initial_reactant**('NH3') - This specifies the inlet reactant used for the simulation of the microkinetic model. This should be same as that specified in the species list.
 
-___
+4. **input_reaction_cutoffrate**(1.0E-09) - This is used to refine the edges in the reaction network visualization and helps in removing edges that have a net reaction rate lower than the specified value.
 
-## 1. Accessing the files
-The necessary files have been uploaded to the 
-[GitHub page](https://github.com/VlachosGroup/VisualizationTool-Chemkin). The files differ based on the server you are running your chemkin simulation. 
+5. **input_elements_desired**(['N', 'H']) - This is used to refine the nodes in the reaction network visualization and helps in removing nodes that do not contain any of the specified elements in the list.
 
-*For Backup server (this will soon be decommissioned):*
-The files include two shell scripts (`chemkin.sh` and `refineVisualization.sh`) and one
-folder (`graphviz`).
-1. `chemkin.sh` – shell script for running the chemkin code and generate
-   visualization files
-2. `refineVisualization.sh` – performing post-processing on the visualization
-   output file. The file generates the visualization files without
-   rerunning the chemkin code. The file uses **Cutoffrate**, **EquilibriumTolerance**,
-   to refine the reaction network to be visualized. `rpa_visualizationMaster.out`
-   file, generated by the chemkin code in the `OUT.d` folder, is used as an
-   input for this script.
-3. `graphviz` – Open source code used for generating the visualizations. 
-   Graphviz, an open-source package specified in DOT language is used for the
-   visualization. DOT is a graph description language that defines the graph
-   involving nodes and edges. Graphviz manipulates and renders the graph. The
-   folder contains executables necessary to generate the visualization files.
+6. **input_normalization**(2) - This specifies the desired normalization desired by the user.
+    ```
+    1 - Normalization using Maximum reaction rate in the network
 
-*For Squidward/Farber/Caviness server:*
-You only need the refineVisualization.sh file, path to already compiled chemkin code, and 
-graphviz package information on the particular server.
+    2 - Normalization using Net rate of the inlet reactant
 
-**All the above files/folders need to be copied into your working directory.**
+    3 - Visualization using local consumption of species
+    ```
 
-Other compiled files required for the visualization are stored in the following
-folders (*this section may need to be updated*):
-> /home/chemkin/chemkin_repo_testing_new/ugupta/UploadFiles
+7. **input_output_directory**('/results/example_ammonia/') - This specifies the output directory desired where all the visualizations generated are stored.
 
-These include a folder named `CHEMKIN.d` and a file named `reactors.x`.
-These files will be accessed within the `chemkin.sh` file.
+8. **generate_visualizations**() - This executes the primary function generating visualizations for the reaction network.
 
-___
 
-## 2. Modification to input files
-An example input (`tube.inp`) has been put in the uploaded files.
-![tube](https://user-images.githubusercontent.com/16866381/54295227-fe8c7f00-4588-11e9-96a0-177a9336df9b.png)
+Features in the visualization tool:
+-----------------------------------
+- Network Visualization
+- Species Visualization
+- Legend generation
 
-**lViz** – (boolean) Variable takes in input values T or F. This is a switch to
-turn on or off the visualization procedure when running Chemkin.
+Documentation
+-------------
 
-**Cutoffrate** – (float) This is used to refine the reaction network to be
-visualized. Any reaction with a rate below the cutoffrate is not considered in
-the visualization. This is done to remove the insignificant reactions.
+ReNView is a free software with the GNU LGPL License. Instructions on how to install ReNView and its source code can be found on the [Vlachos group’s GitHub page](https://github.com/VlachosGroup/ReNView) and the most up-to-date documentation and examples can be found on the [ReNView webpage](https://vlachosgroup.github.io/ReNView). We invite interested users to participate in development. Discussion of enhancements, bugs, and help can be found on the [GitHub Issues page](https://github.com/VlachosGroup/ReNView/issues).
 
-**EquilTol** – (float) Accepted values are between 0 – 0.5. This is used to
-identify reactions that are close to equilibrium. The value denotes the
-deviation in pei value from 0.5. In above case, any reaction falling within the
-range of 0.4 – 0.6 (0.5 ± EquilTol) pei values is considered equilibrated.
+Developer
+---------
+Udit Gupta (ugupta@udel.edu)
 
-**VisualizationElements** – Requires elements as mentioned in `gas.inp` file.
-Any species having at least one of the specified elements is considered in the
-visualization. The text case needs to be consistent with the `gas.inp` file.
+License
+-------
 
-___
+This project is licensed under the GNU LGPL License - see the [LICENSE.md](https://github.com/VlachosGroup/ReNView/blob/master/LICENSE.md) file for details
+
+Publication
+-----------
+- U. Gupta and D.G Vlachos, "Reaction Network Viewer (ReNView): An open source framework for reaction path visualization of chemical reaction systems"  (submitted)
+
+Contributing
+------------
+
+If you have a suggestion or find a bug, please post to our Issues page with 
+the enhancement or bug tag respectively.
+
+Finally, if you would like to add to the body of code, please:
+
+- fork the development branch
+- make the desired changes
+- write the appropriate unit tests
+- submit a pull request.
+
+Questions
+---------
+
+If you are having issues, please post to our Issues page with the 
+help wanted or question tag. We will do our best to assist.
+
+Funding
+-------
+
+This material is based upon work supported by the Department of Energy's Office 
+of Energy Efficient and Renewable Energy's Advanced Manufacturing Office under 
+Award Number DE-EE0007888-9.5.
+
+Special Thanks
+--------------
+
+-  Gerhard Wittreich (testing)
+-  Hilal Ezgi Toraman (testing)
+-  Jonathan Lym (testing)
 
 ## 3. Output files
 
