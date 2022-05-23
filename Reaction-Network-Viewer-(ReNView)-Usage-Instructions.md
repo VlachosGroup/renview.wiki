@@ -151,7 +151,8 @@ This project is licensed under the GNU LGPL License - see the [LICENSE.md](https
 
 **Publication**
 -----------
-- U. Gupta and D.G Vlachos, "Reaction Network Viewer (ReNView): An open-source framework for reaction path visualization of chemical reaction systems"  (submitted)
+- Gupta, U. and D. G. Vlachos, Reaction Network Viewer (ReNView): An open-source framework for reaction path visualization of chemical reaction systems. SoftwareX, 2020. 11: p. 100442  https://www.sciencedirect.com/science/article/pii/S2352711019302432.
+
 
 **Contributing**
 ------------
