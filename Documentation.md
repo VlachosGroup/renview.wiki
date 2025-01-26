@@ -183,7 +183,7 @@ Award Number DE-EE0007888-9.5.
 --------------
 
 -  Dr. Jeffrey Frey (capsule compatibility)
--  Gerhard Wittreich (testing)
--  Hilal Ezgi Toraman (testing)
--  Jonathan Lym (testing)
+-  Dr. Gerhard Wittreich (testing)
+-  Dr. Hilal Ezgi Toraman (testing)
+-  Dr. Jonathan Lym (testing)
 -  Jaynell Keely (Logo design)
